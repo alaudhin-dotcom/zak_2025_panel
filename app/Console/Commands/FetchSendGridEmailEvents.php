@@ -27,7 +27,7 @@ class FetchSendGridEmailEvents extends Command
     public function handle()
     {
         $response = '';
-        $accessKey = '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';
+        $accessKey = env('SENDGRID_SECRET_KEY');
         //$sendgridUrlToFetchEmailStatus = "https://api.sendgrid.com/v3/messages/".trim($sendgridEmailRow->api_message_id);
         $curl = curl_init();
         $curl_post_url = "https://api.sendgrid.com/v3/messages?limit=10&query=to_email%3D%22" . str_replace("@", "%40", 'kishore@zakconferences.com') . "%22AND%20from_email%3D%22" . str_replace("@", "%40", 'info@zakgroup.com') . "%22";

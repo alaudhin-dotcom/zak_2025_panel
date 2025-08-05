@@ -14,7 +14,7 @@ class ReportController extends Controller
     public function getSendGridEmailDeliveryReport()
     {
         $testMsg = [];
-        $emailApiDetails = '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';
+        $emailApiDetails = env('SENDGRID_SECRET_KEY');
         $accessKey = isset($emailApiDetails) ? $emailApiDetails : '';
         if ($accessKey != '') {
             $sendgridEmailStatusUpdateCronRunTime = 5;
@@ -50,7 +50,7 @@ class ReportController extends Controller
     public function getSendGridEmailDeliveryReportFor_Accepted()
     {
         $testMsg = [];
-        $emailApiDetails = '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';
+        $emailApiDetails = env('SENDGRID_SECRET_KEY');
         $accessKey = isset($emailApiDetails) ? $emailApiDetails : '';
         if ($accessKey != '') {
             $sendgridEmailStatusUpdateCronRunTime = 5;
@@ -86,7 +86,7 @@ class ReportController extends Controller
     public function getSendGridEmailDeliveryReportFor_delivered()
     {
         $testMsg = [];
-        $emailApiDetails = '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';
+        $emailApiDetails = env('SENDGRID_SECRET_KEY');
         $accessKey = isset($emailApiDetails) ? $emailApiDetails : '';
         if ($accessKey != '') {
             $sendgridEmailStatusUpdateCronRunTime = 10;
