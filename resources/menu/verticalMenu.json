@@ -1,0 +1,60 @@
+{
+  "menu": [
+    {
+      "url": "/",
+      "name": "Dashboards",
+      "icon": "menu-icon tf-icons bx bx-home-smile",
+      "slug": "dashboard"
+    },
+    {
+      "url": "events",
+      "name": "Events",
+      "icon": "menu-icon tf-icons bx bx-buildings",
+      "slug": "app-events"
+    },
+    {
+      "url": "form-builder",
+      "name": "Form Builder",
+      "icon": "menu-icon tf-icons bx bx-detail",
+      "slug": "forms-builder"
+    },
+    {
+      "menuHeader": "Apps & Pages"
+    },
+    {
+      "url": "/chat",
+      "name": "Chat",
+      "icon": "menu-icon tf-icons bx bx-chat",
+      "slug": "app-chat"
+    },
+    {
+      "name": "Users",
+      "icon": "menu-icon tf-icons bx bx-user",
+      "slug": "app-user",
+      "submenu": [
+        {
+          "url": "/user",
+          "name": "List",
+          "slug": "app-user-list"
+        }
+      ]
+    },
+    {
+      "name": "Roles & Permissions",
+      "icon": "menu-icon tf-icons bx bx-check-shield",
+      "slug": "app-access",
+      "submenu": [
+        {
+          "url": "/role",
+          "name": "Roles",
+          "slug": "app-access-roles"
+        },
+        {
+          "url": "/permission",
+          "name": "Permission",
+          "slug": "app-access-permission"
+        }
+      ]
+    }
+  ]
+}
