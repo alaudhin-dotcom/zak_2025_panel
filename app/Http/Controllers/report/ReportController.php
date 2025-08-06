@@ -122,8 +122,8 @@ class ReportController extends Controller
     public function getNettyfishSMSDeliveryReport()
     {
         $testMsg = [];
-        $apiKey = 'cc2be142-6e93-449d-8e22-1f48139d814f';
-        $apiSecret = 'ac1a77a1-9f03-4b5e-b758-c9e031066cbd';
+        $apiKey = env("NETIFISH_API_KEY");
+        $apiSecret = env("NETIFISH_CLIENT_ID");
         if ($apiKey != '') {
             $sendgridEmailStatusUpdateCronRunTime = 5;
             $nettyfishSMSDet = SmsEmailWhatsappReport::select('id', 'message_id', 'message_status')->where('channel', 1)->where('api', 'nettyfish')->where('cron_run_times', '<', $sendgridEmailStatusUpdateCronRunTime)->whereRaw('(( lower(message_status) = "success" || lower(message_status) = "processing") and lower(message_status) != "delivered")')->orderBy('id', 'DESC')->get();

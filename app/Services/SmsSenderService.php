@@ -40,8 +40,8 @@ class SmsSenderService
                 $notificationType = 4;
                 break;
         }
-        $ApiKey = 'cc2be142-6e93-449d-8e22-1f48139d814f';
-        $ClientId = 'ac1a77a1-9f03-4b5e-b758-c9e031066cbd';
+        $ApiKey = env('NETIFISH_API_KEY');
+        $ClientId = env('NETIFISH_CLIENT_ID');
         $sender_id = $content['sender_id'];
         $mobileNumber = str_replace("+", "", $content['mobile_number']);
         $mobile = substr($mobileNumber, -10);
@@ -111,7 +111,7 @@ class SmsSenderService
                 $apiMessageId = 'smsmsg_' . $content['formDataId'] . '_4';
                 break;
         }
-        $authkey = '353177AEcrLxSVdy9g60180912P1';
+        $authkey = env('MSG_AUTH_KEY');
         $mobile = $content['mobile_code'] . $content['mobile_number'];
         $mobileNumber = str_replace("+", "", $mobile);
         $testmsg = str_replace("https://", "www.", trim($content['message']));

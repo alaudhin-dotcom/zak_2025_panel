@@ -161,6 +161,10 @@
         <label class="form-label form-mandatory" for="event_venue">Venue</label>
         <input type="text" id="event_venue" class="form-control" name="event_venue" value="{{$event->venue}}" />
       </div>
+      <div class="col-md-6">
+        <label class="form-label" for="event_venue_embed">Embed Code (optional)</label>
+        <textarea type="text" id="event_venue_embed" class="form-control" name="event_venue_embed"></textarea>
+      </div>
       <div class="col-md-3">
         <label class="form-label form-mandatory" for="event_country">Country</label>
         <select id="event_country" name="event_country" class="select2 form-select" data-allow-clear="true">
@@ -193,7 +197,7 @@
           <input name="alert_type" class="form-check-input" type="radio" value="swal" id="customRadioPrimary" @if($event->alert_type == 'swal') {{'checked'}} @endif>
           <label class="form-check-label" for="customRadioPrimary">Swal</label>
         </div>
-      
+
         <!-- </div> -->
       </div>
       <div class="col-md-6">
@@ -216,6 +220,15 @@
           <label class="form-check-label" for="customRadioWarning"> Ended </label>
         </div>
         <!-- </div> -->
+      </div>
+      <div class="col-md-6" id="embedMaps">
+        <iframe src = "https://www.google.com/maps?q={{$event->venue}}&output=embed",
+        width= 300
+        height= 250
+        style= 'border:0;'
+        allowfullscreen= ''
+        loading= 'lazy'
+        referrerpolicy= 'no-referrer-when-downgrade'></iframe>
       </div>
     </div>
     <div class="pt-6">
@@ -273,7 +286,7 @@
           $('.error-message').remove();
         },
         success: function(response) {
-
+          $('#embedMaps iframe').attr('src','https://www.google.com/maps?q={{$event->venue}}&output=embed')
           // Reset form after successful submission
           form[0].reset();
           formSection.unblock();
